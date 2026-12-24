@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MysteryEggData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/mystery_egg_data.gd" id="1_egg"]
+
+[resource]
+script = ExtResource("1_egg")
+egg_id = "egg_01_obsidian"
+display_name = "Obsidian Root Egg"
+room_hint = "Sanctuary: Drop beneath the stone bridge and walk through the hidden western cavern wall."
+buff_id = "max_heart"
+buff_summary = "+1 Max Heart permanently"
+lore_text = "An ancient kernel seed buried beneath the Sanctuary roots. It expands your process stack, granting +1 Max Heart."
+primary_color = Color(0.18, 0.20, 0.28, 1)
+spot_color = Color(0.35, 0.88, 0.68, 1)
+glow_color = Color(0.35, 0.88, 0.68, 1)

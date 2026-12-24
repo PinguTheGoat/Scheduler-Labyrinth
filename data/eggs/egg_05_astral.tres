@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MysteryEggData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/mystery_egg_data.gd" id="1_egg"]
+
+[resource]
+script = ExtResource("1_egg")
+egg_id = "egg_05_astral"
+display_name = "Astral Preempt Egg"
+room_hint = "SRTF Hollow: Ascend the fractured sky-stones above the abyss and dash onto the highest eastern arch."
+buff_id = "preempt_oc"
+buff_summary = "Start every battle with +2 Overclock"
+lore_text = "A shimmering star-shard suspended between context switches. Begins every battle with +2 bonus Overclock."
+primary_color = Color(0.20, 0.68, 0.86, 1)
+spot_color = Color(0.82, 0.98, 1, 1)
+glow_color = Color(0.32, 0.88, 0.98, 1)

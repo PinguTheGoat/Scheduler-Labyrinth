@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StageData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/stage_data.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+stage_id = "round_robin"
+display_name = "Dragon Sanctum"
+algorithm_name = "Round Robin"
+enemy_name = "Clockwork Dragon"
+enemy_title = "Sovereign of Time Slices"
+room_path = "res://levels/forest/06_dragon_sanctum.tscn"
+time_limit_seconds = 60.0
+base_enemy_hearts = 4
+accent_color = Color(0.95, 0.42, 0.34, 1)
+portrait_key = "dragon"
+defeated_portrait_frame = 2
+bgm_track = "boss"
+intro_lines = Array[String](["You've reached my sanctum! Face the relentless rotation of Round Robin time quanta!"])
+defeat_line = "Impossible... you mastered fairness, context switches, and every quantum!"
+fail_line = "Lost in the ready queue! New arrivals enter BEFORE an expired slice requeues."
+takeaway = "Round Robin gives every process a fixed Time Quantum (Q). New arrivals at time t enter the ready queue before the currently interrupted process is requeued."
+formula_summary = "Slice <= Q | Requeue unfinished after new arrivals | WT = TAT - BT"
+signpost_text = "FINAL TRIAL: ROUND ROBIN — Fixed time quantum Q. Fair rotation, frequent context switches."
+is_preemptive = true
+default_quantum = 2

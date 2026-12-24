@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StageData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/stage_data.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+stage_id = "sjf"
+display_name = "SJF Canopy"
+algorithm_name = "SJF (Non-preemptive)"
+enemy_name = "Moss Sentinel"
+enemy_title = "Shortest Job First"
+room_path = "res://levels/forest/03_sjf_canopy.tscn"
+time_limit_seconds = 40.0
+base_enemy_hearts = 3
+accent_color = Color(0.45, 0.92, 0.42, 1)
+portrait_key = "sentinel"
+defeated_portrait_frame = 2
+bgm_track = "battle"
+intro_lines = Array[String](["Shortest burst claims the canopy first. Can you spot which ready task is smallest?"])
+defeat_line = "Optimal average wait achieved... pass through to the Crypt."
+fail_line = "You picked a heavier burst! Only choose among processes that have already arrived."
+takeaway = "SJF minimizes average waiting time by picking the ready process with the smallest Burst Time. Only processes with AT <= current time are eligible."
+formula_summary = "Pick min(BT) among ready (AT <= t) | TAT = CT - AT | WT = TAT - BT"
+signpost_text = "TRIAL II: SJF — Among arrived processes, the shortest Burst Time runs next."
+is_preemptive = false
+default_quantum = 0

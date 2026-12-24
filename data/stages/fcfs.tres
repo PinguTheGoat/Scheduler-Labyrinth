@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StageData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/stage_data.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+stage_id = "fcfs"
+display_name = "FCFS Glade"
+algorithm_name = "FCFS"
+enemy_name = "Slime"
+enemy_title = "First-Come, First-Served"
+room_path = "res://levels/forest/02_fcfs_glade.tscn"
+time_limit_seconds = 35.0
+base_enemy_hearts = 3
+accent_color = Color(0.33, 0.84, 0.58, 1)
+portrait_key = "slime"
+defeated_portrait_frame = 2
+bgm_track = "battle"
+intro_lines = Array[String](["Halt, traveler! First to arrive gets the CPU—no cutting in line!"])
+defeat_line = "Gloop... you traced every arrival cleanly. The path to the Canopy opens!"
+fail_line = "Caught in the convoy effect! Check arrival order and try again."
+takeaway = "FCFS executes processes strictly in arrival order (tie-break by process ID). Simple and starvation-free, but vulnerable to the Convoy Effect when a long process arrives first."
+formula_summary = "CT = finish time on Gantt | TAT = CT - AT | WT = TAT - BT"
+signpost_text = "TRIAL I: FCFS — Processes run strictly in Arrival Time order. Never preempts."
+is_preemptive = false
+default_quantum = 0

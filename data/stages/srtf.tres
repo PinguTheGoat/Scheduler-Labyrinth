@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StageData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/stage_data.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+stage_id = "srtf"
+display_name = "SRTF Hollow"
+algorithm_name = "SRTF (Preemptive SJF)"
+enemy_name = "Spectral Phantom"
+enemy_title = "The Interrupting Blade"
+room_path = "res://levels/forest/05_srtf_hollow.tscn"
+time_limit_seconds = 55.0
+base_enemy_hearts = 4
+accent_color = Color(0.32, 0.82, 0.92, 1)
+portrait_key = "phantom"
+defeated_portrait_frame = 1
+bgm_track = "battle"
+intro_lines = Array[String](["No process is safe! If a shorter job arrives, I preempt the CPU immediately!"])
+defeat_line = "Zero wasted cycles... you predicted every preemption!"
+fail_line = "Preempted mid-burst! Track remaining time whenever a new process arrives."
+takeaway = "SRTF is preemptive SJF: at every arrival, if the newcomer's burst is strictly less than the running process's remaining time, the CPU switches immediately."
+formula_summary = "Switch if new BT < current remaining | WT = CT - AT - BT"
+signpost_text = "TRIAL IV: SRTF — Preemptive! A newly arrived shorter job interrupts the CPU."
+is_preemptive = true
+default_quantum = 0

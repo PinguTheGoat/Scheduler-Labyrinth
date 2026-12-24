@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://csb70a2hbwf2a"]
+
+[ext_resource type="Script" path="res://autoload/scene_manager.gd" id="1_mgr"]
+
+[node name="SceneManager" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_mgr")

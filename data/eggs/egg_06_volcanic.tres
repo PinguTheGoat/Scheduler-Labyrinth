@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MysteryEggData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/mystery_egg_data.gd" id="1_egg"]
+
+[resource]
+script = ExtResource("1_egg")
+egg_id = "egg_06_volcanic"
+display_name = "Volcanic Clockwork Egg"
+room_hint = "Dragon Sanctum: Climb the western battlements and pass through the hidden obsidian wall to the high spire."
+buff_id = "golden_aura"
+buff_summary = "Golden Dash Aura & Master Seeker Title"
+lore_text = "Forged in the Clockwork Dragon's furnace. Turns your dash afterimages radiant gold and proves mastery of the Labyrinth."
+primary_color = Color(0.85, 0.28, 0.22, 1)
+spot_color = Color(0.98, 0.82, 0.32, 1)
+glow_color = Color(0.98, 0.62, 0.24, 1)

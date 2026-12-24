@@ -1,0 +1,60 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://systems/world/mystery_egg.gd" id="1_egg"]
+[ext_resource type="Shader" path="res://shaders/aura_glow.gdshader" id="2_aura"]
+[ext_resource type="Texture2D" path="res://systems/world/sprites/egg_01_obsidian.png" id="3_tex"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_egg"]
+shader = ExtResource("2_aura")
+shader_parameter/aura_color = Color(0.55, 0.85, 1, 1)
+shader_parameter/tint_strength = 0.15
+shader_parameter/pulse_speed = 3.0
+shader_parameter/glow_alpha = 0.45
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_egg"]
+radius = 22.0
+
+[node name="MysteryEgg" type="Area2D"]
+collision_layer = 32
+collision_mask = 16
+script = ExtResource("1_egg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("CircleShape2D_egg")
+
+[node name="Shadow" type="Polygon2D" parent="."]
+color = Color(0, 0, 0, 0.4)
+polygon = PackedVector2Array(-8, 1, 8, 1, 6, 4, -6, 4)
+
+[node name="Shell" type="Sprite2D" parent="."]
+material = SubResource("ShaderMaterial_egg")
+position = Vector2(0, -13)
+texture = ExtResource("3_tex")
+
+[node name="Sparkles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -14)
+amount = 8
+lifetime = 1.4
+emission_shape = 1
+emission_sphere_radius = 12.0
+direction = Vector2(0, -1)
+gravity = Vector2(0, -10)
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+scale_amount_min = 1.0
+scale_amount_max = 2.0
+color = Color(0.95, 0.85, 0.45, 0.85)
+
+[node name="PromptLabel" type="Label" parent="."]
+offset_left = -58.0
+offset_top = -42.0
+offset_right = 58.0
+offset_bottom = -26.0
+theme_override_colors/font_color = Color(0.95, 0.85, 0.45, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "[E] Mystery Egg"

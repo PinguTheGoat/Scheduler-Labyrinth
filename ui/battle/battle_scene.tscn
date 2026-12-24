@@ -1,0 +1,354 @@
+[gd_scene load_steps=9 format=3 uid="uid://f3o7wralbj07"]
+
+[ext_resource type="Script" path="res://ui/battle/battle_scene.gd" id="1_battle"]
+[ext_resource type="Script" path="res://ui/battle/gantt_chart.gd" id="2_gantt"]
+[ext_resource type="FontFile" path="res://ui/fonts/abaddon_bold.ttf" id="3_bold"]
+[ext_resource type="FontFile" path="res://ui/fonts/m5x7.ttf" id="4_m5x7"]
+[ext_resource type="Texture2D" path="res://entities/player/sprites/hero.png" id="5_hero"]
+[ext_resource type="Shader" path="res://shaders/hit_flash.gdshader" id="6_flash"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_enemy_flash"]
+shader = ExtResource("6_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.067, 0.082, 0.122, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.851, 0.643, 0.255, 0.95)
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arena"]
+bg_color = Color(0.043, 0.055, 0.086, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.24, 0.30, 0.42, 1)
+
+[node name="BattleScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_battle")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.06, 0.82)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="CenterContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(466, 256)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="MainVBox" type="VBoxContainer" parent="CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="CombatStrip" type="PanelContainer" parent="CenterContainer/Panel/MainVBox"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_arena")
+
+[node name="ArenaHBox" type="HBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PlayerBox" type="HBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HeroAvatar" type="Control" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/PlayerBox"]
+custom_minimum_size = Vector2(36, 42)
+layout_mode = 2
+
+[node name="HeroSprite" type="Sprite2D" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/PlayerBox/HeroAvatar"]
+unique_name_in_owner = true
+position = Vector2(18, 22)
+texture = ExtResource("5_hero")
+hframes = 16
+vframes = 4
+frame = 0
+
+[node name="PlayerStats" type="VBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/PlayerBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="PlayerLabel" type="Label" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/PlayerBox/PlayerStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_m5x7")
+theme_override_font_sizes/font_size = 11
+text = "HERO"
+
+[node name="PlayerHearts" type="HBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/PlayerBox/PlayerStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="StreakLabel" type="Label" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/PlayerBox/PlayerStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.757, 0.306, 1)
+theme_override_fonts/font = ExtResource("4_m5x7")
+theme_override_font_sizes/font_size = 10
+text = "STREAK x0 | OC 0"
+
+[node name="CenterInfo" type="VBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="StageLabel" type="Label" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/CenterInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.757, 0.306, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+text = "STAGE 1 // FCFS"
+
+[node name="BattleTimerLabel" type="Label" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/CenterInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_m5x7")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+text = "TIME 00:35"
+
+[node name="SkillsRow" type="HBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/CenterInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 3
+
+[node name="EnemyBox" type="HBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox"]
+custom_minimum_size = Vector2(124, 0)
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="EnemyStats" type="VBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/EnemyBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="EnemyLabel" type="Label" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/EnemyBox/EnemyStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_m5x7")
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 2
+text = "SLIME"
+
+[node name="EnemyHearts" type="HBoxContainer" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/EnemyBox/EnemyStats"]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 2
+theme_override_constants/separation = 2
+
+[node name="EnemyAvatar" type="Control" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/EnemyBox"]
+custom_minimum_size = Vector2(40, 42)
+layout_mode = 2
+
+[node name="EnemySprite" type="Sprite2D" parent="CenterContainer/Panel/MainVBox/CombatStrip/ArenaHBox/EnemyBox/EnemyAvatar"]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_enemy_flash")
+position = Vector2(20, 22)
+scale = Vector2(0.28, 0.28)
+hframes = 4
+frame = 3
+
+[node name="PromptLabel" type="Label" parent="CenterContainer/Panel/MainVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.93, 0.88, 1)
+theme_override_font_sizes/font_size = 11
+text = "Solve the scheduling challenge."
+autowrap_mode = 3
+
+[node name="ProcessScroll" type="ScrollContainer" parent="CenterContainer/Panel/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ProcessTable" type="VBoxContainer" parent="CenterContainer/Panel/MainVBox/ProcessScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 1
+
+[node name="GanttChart" type="Control" parent="CenterContainer/Panel/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+script = ExtResource("2_gantt")
+slot_height = 20.0
+
+[node name="FeedbackLabel" type="Label" parent="CenterContainer/Panel/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = ""
+autowrap_mode = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="CenterContainer/Panel/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="BackButton" type="Button" parent="CenterContainer/Panel/MainVBox/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "RETREAT"
+
+[node name="ExplanationButton" type="Button" parent="CenterContainer/Panel/MainVBox/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 20)
+layout_mode = 2
+disabled = true
+theme_override_font_sizes/font_size = 11
+text = "WALKTHROUGH"
+
+[node name="SubmitButtonFloating" type="Button" parent="CenterContainer/Panel/MainVBox/ActionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "SUBMIT ANSWER"
+
+[node name="NextQuestionTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 2.0
+one_shot = true
+
+[node name="BattleTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 35.0
+one_shot = true
+
+[node name="ExplanationOverlay" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -212.0
+offset_top = -114.0
+offset_right = 212.0
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="ExplanationOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="HeaderRow" type="HBoxContainer" parent="ExplanationOverlay/VBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ExplanationOverlay/VBox/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.949, 0.757, 0.306, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 13
+text = "SOLUTION WALKTHROUGH"
+
+[node name="ExplanationToggle" type="CheckButton" parent="ExplanationOverlay/VBox/HeaderRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+button_pressed = true
+text = "Detailed"
+
+[node name="ExplanationText" type="RichTextLabel" parent="ExplanationOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 11
+
+[node name="ExplanationBackButton" type="Button" parent="ExplanationOverlay/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "BACK TO BATTLE"
+
+[node name="StageSummaryOverlay" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -108.0
+offset_right = 195.0
+offset_bottom = 108.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBox" type="VBoxContainer" parent="StageSummaryOverlay"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="StageSummaryTitle" type="Label" parent="StageSummaryOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.949, 0.757, 0.306, 1)
+theme_override_fonts/font = ExtResource("3_bold")
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+text = "STAGE CLEAR"
+
+[node name="StageSummaryText" type="RichTextLabel" parent="StageSummaryOverlay/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+
+[node name="StageSummaryContinueButton" type="Button" parent="StageSummaryOverlay/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "CONTINUE"

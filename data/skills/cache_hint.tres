@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OSSkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/os_skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "cache_hint"
+display_name = "Cache Hint"
+short_label = "HINT"
+description = "Highlights the target process slices on the Gantt chart and reveals the exact formula."
+overclock_cost = 1
+shard_cost = 1
+uses_per_battle = 2
+accent_color = Color(0.32, 0.78, 0.85, 1)

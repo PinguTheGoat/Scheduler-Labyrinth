@@ -1,0 +1,76 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://systems/world/flame_brazier.gd" id="1_brazier"]
+[ext_resource type="Texture2D" uid="uid://cnei3telj2g6s" path="res://levels/tilesets/sprites/forgotten_forest_example_tileset.png" id="2_tex"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0"]
+atlas = ExtResource("2_tex")
+region = Rect2(512, 256, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1"]
+atlas = ExtResource("2_tex")
+region = Rect2(544, 256, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f2"]
+atlas = ExtResource("2_tex")
+region = Rect2(576, 256, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f3"]
+atlas = ExtResource("2_tex")
+region = Rect2(608, 256, 32, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f4"]
+atlas = ExtResource("2_tex")
+region = Rect2(640, 256, 32, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_burn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f4")
+}],
+"loop": true,
+"name": &"burn",
+"speed": 8.0
+}]
+
+[node name="FlameBrazier" type="Node2D"]
+script = ExtResource("1_brazier")
+
+[node name="Glow" type="Polygon2D" parent="."]
+position = Vector2(0, -34)
+color = Color(1, 0.62, 0.22, 0.22)
+polygon = PackedVector2Array(0, -28, 20, -20, 28, 0, 20, 20, 0, 28, -20, 20, -28, 0, -20, -20)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -32)
+sprite_frames = SubResource("SpriteFrames_burn")
+animation = &"burn"
+autoplay = "burn"
+
+[node name="Embers" type="CPUParticles2D" parent="."]
+position = Vector2(0, -38)
+amount = 7
+lifetime = 0.9
+emission_shape = 1
+emission_sphere_radius = 6.0
+direction = Vector2(0, -1)
+spread = 28.0
+gravity = Vector2(0, -14)
+initial_velocity_min = 8.0
+initial_velocity_max = 18.0
+scale_amount_min = 1.0
+scale_amount_max = 1.8
+color = Color(1, 0.72, 0.24, 0.85)

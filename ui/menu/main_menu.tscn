@@ -1,0 +1,397 @@
+[gd_scene load_steps=17 format=3 uid="uid://chdj7ho8n6uye"]
+
+[ext_resource type="Script" uid="uid://biiknpbqh63j7" path="res://ui/menu/main_menu.gd" id="1_menu"]
+[ext_resource type="TileSet" uid="uid://bjp7wmwrdl1ut" path="res://levels/tilesets/forgotten_forest.tres" id="2_tileset"]
+[ext_resource type="Texture2D" uid="uid://1kq2sceggid6" path="res://entities/player/sprites/hero.png" id="3_hero"]
+[ext_resource type="FontFile" uid="uid://lm4k8yf2bn3e" path="res://ui/fonts/abaddon_bold.ttf" id="4_bold"]
+[ext_resource type="FontFile" uid="uid://binje4ko72ftt" path="res://ui/fonts/m5x7.ttf" id="5_m5x7"]
+[ext_resource type="Shader" uid="uid://ddk4ygk7hynaq" path="res://shaders/ambient_vignette.gdshader" id="6_vig"]
+[ext_resource type="Script" uid="uid://cb0gu62dvggo5" path="res://ui/battle/gantt_chart.gd" id="7_gantt"]
+[ext_resource type="PackedScene" path="res://systems/world/flame_brazier.tscn" id="8_brazier"]
+[ext_resource type="Texture2D" uid="uid://dyggn00uj6ibc" path="res://ui/menu/sprites/labyrinth_crest.png" id="9_crest"]
+[ext_resource type="Texture2D" uid="uid://cgalpi7mneeqi" path="res://systems/world/sprites/data_shard.png" id="10_shard"]
+
+[sub_resource type="Gradient" id="Gradient_scrim"]
+colors = PackedColorArray(0.03, 0.04, 0.07, 0, 0.03, 0.04, 0.07, 0.86)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_scrim"]
+gradient = SubResource("Gradient_scrim")
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(0.85, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vig"]
+shader = ExtResource("6_vig")
+shader_parameter/vignette_intensity = 0.42
+shader_parameter/danger_amount = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_hover"]
+content_margin_left = 12.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.14, 0.18, 0.28, 0.88)
+border_width_left = 2
+border_width_bottom = 1
+border_color = Color(0.95, 0.76, 0.31, 0.95)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn_clean"]
+content_margin_left = 10.0
+content_margin_top = 2.0
+content_margin_right = 8.0
+content_margin_bottom = 2.0
+bg_color = Color(0.06, 0.08, 0.13, 0.55)
+border_width_left = 1
+border_width_bottom = 1
+border_color = Color(0.22, 0.28, 0.4, 0.55)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_intel"]
+content_margin_left = 8.0
+content_margin_top = 4.0
+content_margin_right = 8.0
+content_margin_bottom = 4.0
+bg_color = Color(0.05, 0.07, 0.11, 0.86)
+border_width_left = 2
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.78, 0.85, 0.65)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="SkyBackdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.095, 0.165, 1)
+
+[node name="SkyLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+modulate = Color(0.16, 0.3, 0.42, 0.72)
+tile_set = ExtResource("2_tileset")
+collision_enabled = false
+
+[node name="MoonHalo" type="Polygon2D" parent="."]
+position = Vector2(214, 48)
+color = Color(0.72, 0.88, 1, 0.1)
+polygon = PackedVector2Array(0, -28, 20, -20, 28, 0, 20, 20, 0, 28, -20, 20, -28, 0, -20, -20)
+
+[node name="MoonDisc" type="Polygon2D" parent="."]
+position = Vector2(214, 48)
+color = Color(0.95, 0.92, 0.8, 0.92)
+polygon = PackedVector2Array(0, -12, 8, -8, 12, 0, 8, 8, 0, 12, -8, 8, -12, 0, -8, -8)
+
+[node name="ParallaxFar" type="Parallax2D" parent="."]
+unique_name_in_owner = true
+repeat_size = Vector2(480, 0)
+repeat_times = 2
+
+[node name="FarLayer" type="TileMapLayer" parent="ParallaxFar"]
+unique_name_in_owner = true
+modulate = Color(0.09, 0.17, 0.26, 0.9)
+position = Vector2(0, 16)
+tile_set = ExtResource("2_tileset")
+collision_enabled = false
+
+[node name="ParallaxMid" type="Parallax2D" parent="."]
+unique_name_in_owner = true
+repeat_size = Vector2(480, 0)
+repeat_times = 2
+
+[node name="MidLayer" type="TileMapLayer" parent="ParallaxMid"]
+unique_name_in_owner = true
+modulate = Color(0.05, 0.11, 0.18, 0.95)
+position = Vector2(0, 28)
+tile_set = ExtResource("2_tileset")
+collision_enabled = false
+
+[node name="TerraceLayer" type="TileMapLayer" parent="."]
+unique_name_in_owner = true
+tile_set = ExtResource("2_tileset")
+collision_enabled = false
+
+[node name="BrazierLeft" parent="." instance=ExtResource("8_brazier")]
+position = Vector2(40, 192)
+
+[node name="BrazierRight" parent="." instance=ExtResource("8_brazier")]
+position = Vector2(212, 192)
+
+[node name="HeroPreview" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(96, 148)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("3_hero")
+hframes = 16
+vframes = 4
+
+[node name="ShardPreview" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(174, 146)
+texture = ExtResource("10_shard")
+
+[node name="Fireflies" type="CPUParticles2D" parent="."]
+position = Vector2(160, 135)
+amount = 26
+lifetime = 3.8
+emission_shape = 3
+emission_rect_extents = Vector2(200, 110)
+direction = Vector2(0, -1)
+spread = 65.0
+gravity = Vector2(0, -4)
+initial_velocity_min = 4.0
+initial_velocity_max = 12.0
+scale_amount_max = 2.0
+color = Color(0.95, 0.78, 0.34, 0.78)
+
+[node name="RightScrim" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+grow_horizontal = 0
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_scrim")
+
+[node name="Vignette" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_vig")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TitleCluster" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 268.0
+offset_bottom = 78.0
+theme_override_constants/separation = 8
+
+[node name="Crest" type="TextureRect" parent="TitleCluster"]
+custom_minimum_size = Vector2(44, 44)
+layout_mode = 2
+size_flags_vertical = 0
+texture = ExtResource("9_crest")
+stretch_mode = 4
+
+[node name="TextStack" type="VBoxContainer" parent="TitleCluster"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 1
+
+[node name="TitleTop" type="Label" parent="TitleCluster/TextStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.76, 0.31, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.04, 0.07, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 20
+text = "SCHEDULER'S"
+
+[node name="TitleBottom" type="Label" parent="TitleCluster/TextStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.94, 0.92, 0.87, 1)
+theme_override_colors/font_shadow_color = Color(0.03, 0.04, 0.07, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("4_bold")
+theme_override_font_sizes/font_size = 18
+text = "LABYRINTH"
+
+[node name="SubtitleLabel" type="Label" parent="TitleCluster/TextStack"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.78, 0.85, 1)
+theme_override_fonts/font = ExtResource("5_m5x7")
+theme_override_font_sizes/font_size = 10
+text = "CHRONICLES OF THE CPU KERNEL"
+
+[node name="GanttTicker" type="Control" parent="TitleCluster/TextStack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 12)
+layout_mode = 2
+script = ExtResource("7_gantt")
+slot_height = 8.0
+
+[node name="MenuList" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -182.0
+offset_top = -94.0
+offset_right = -14.0
+offset_bottom = 96.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/separation = 4
+
+[node name="ContinueBtn" type="Button" parent="MenuList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_clean")
+text = "CONTINUE"
+alignment = 0
+
+[node name="NewGameBtn" type="Button" parent="MenuList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 21)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_clean")
+text = "NEW CAMPAIGN"
+alignment = 0
+
+[node name="Divider" type="ColorRect" parent="MenuList"]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+color = Color(0.85, 0.64, 0.25, 0.45)
+
+[node name="EndlessBtn" type="Button" parent="MenuList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_clean")
+text = "ENDLESS ARENA"
+alignment = 0
+
+[node name="SandboxBtn" type="Button" parent="MenuList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_clean")
+text = "SANDBOX LAB"
+alignment = 0
+
+[node name="CodexBtn" type="Button" parent="MenuList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_clean")
+text = "OS GRIMOIRE"
+alignment = 0
+
+[node name="SettingsBtn" type="Button" parent="MenuList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_clean")
+text = "SETTINGS"
+alignment = 0
+
+[node name="QuitBtn" type="Button" parent="MenuList"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_styles/focus = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/hover = SubResource("StyleBoxFlat_btn_hover")
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn_clean")
+text = "QUIT"
+alignment = 0
+
+[node name="AccentBar" type="ColorRect" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 294.0
+offset_top = 44.0
+offset_right = 297.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.95, 0.76, 0.31, 1)
+
+[node name="CursorLabel" type="Label" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 282.0
+offset_top = 44.0
+offset_right = 294.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.95, 0.76, 0.31, 1)
+theme_override_fonts/font = ExtResource("5_m5x7")
+theme_override_font_sizes/font_size = 13
+text = ">"
+
+[node name="IntelCard" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -42.0
+offset_right = 266.0
+offset_bottom = -8.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_intel")
+
+[node name="VBox" type="VBoxContainer" parent="IntelCard"]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="IntelTitle" type="Label" parent="IntelCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.76, 0.31, 1)
+theme_override_font_sizes/font_size = 11
+text = "NEW CAMPAIGN"
+
+[node name="IntelBody" type="Label" parent="IntelCard/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.88, 0.94, 1)
+theme_override_font_sizes/font_size = 10
+text = "6 interconnected rooms, 5 CPU bosses & 6 Mystery Eggs."
+clip_text = true
+
+[node name="VersionLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -18.0
+offset_right = -10.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.56, 0.62, 0.72, 1)
+theme_override_font_sizes/font_size = 10
+text = "v2.0  |  WASD + ENTER"
+horizontal_alignment = 2

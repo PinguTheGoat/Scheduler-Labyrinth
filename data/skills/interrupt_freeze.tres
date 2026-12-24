@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="OSSkillData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/os_skill_data.gd" id="1_skill"]
+
+[resource]
+script = ExtResource("1_skill")
+skill_id = "interrupt_freeze"
+display_name = "Interrupt Freeze"
+short_label = "FREEZE"
+description = "Suspends the battle timer for 12 seconds so you can calculate calmly."
+overclock_cost = 2
+shard_cost = 1
+uses_per_battle = 2
+accent_color = Color(0.45, 0.68, 0.96, 1)

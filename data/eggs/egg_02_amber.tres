@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MysteryEggData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/mystery_egg_data.gd" id="1_egg"]
+
+[resource]
+script = ExtResource("1_egg")
+egg_id = "egg_02_amber"
+display_name = "Amber Convoy Egg"
+room_hint = "FCFS Glade: Climb the floating moss islands to the ruined aqueduct and dash across the broken arch."
+buff_id = "bonus_oc"
+buff_summary = "+2 Overclock & +1 Cache Hint per battle"
+lore_text = "Fossilized resin from the first-ever ready queue. Grants +2 Overclock immediately and +1 extra Cache Hint per battle."
+primary_color = Color(0.88, 0.56, 0.18, 1)
+spot_color = Color(1, 0.90, 0.52, 1)
+glow_color = Color(0.95, 0.72, 0.25, 1)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StageData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/stage_data.gd" id="1_stage"]
+
+[resource]
+script = ExtResource("1_stage")
+stage_id = "priority"
+display_name = "Priority Crypt"
+algorithm_name = "Priority (Non-preemptive)"
+enemy_name = "Necromancer"
+enemy_title = "Lord of Critical Tasks"
+room_path = "res://levels/forest/04_priority_crypt.tscn"
+time_limit_seconds = 45.0
+base_enemy_hearts = 3
+accent_color = Color(0.75, 0.45, 0.95, 1)
+portrait_key = "necromancer"
+defeated_portrait_frame = 1
+bgm_track = "battle"
+intro_lines = Array[String](["Rank dictates destiny! Lower priority number means higher command over the CPU."])
+defeat_line = "My highest-rank summons... outscheduled! Proceed to the Hollow."
+fail_line = "Starvation claims the careless. Remember: PR 1 outranks PR 5!"
+takeaway = "Priority scheduling always dispatches the ready process with the highest priority (lowest PR number). Watch out for starvation of low-priority tasks."
+formula_summary = "Lower PR = Higher Priority | Tie-break: AT, then ID | WT = TAT - BT"
+signpost_text = "TRIAL III: PRIORITY — Lowest PR number wins among arrived tasks (1 > 2 > 3)."
+is_preemptive = false
+default_quantum = 0

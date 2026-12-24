@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MysteryEggData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/mystery_egg_data.gd" id="1_egg"]
+
+[resource]
+script = ExtResource("1_egg")
+egg_id = "egg_04_amethyst"
+display_name = "Amethyst Crown Egg"
+room_hint = "Priority Crypt: Descend into the sunken catacomb and pass through the cracked western brick wall."
+buff_id = "bonus_time"
+buff_summary = "+10s Battle Timer"
+lore_text = "A high-priority relic forged by the Necromancer's predecessors. Adds +10 seconds to every battle timer."
+primary_color = Color(0.55, 0.28, 0.82, 1)
+spot_color = Color(0.95, 0.68, 1, 1)
+glow_color = Color(0.75, 0.45, 0.98, 1)
